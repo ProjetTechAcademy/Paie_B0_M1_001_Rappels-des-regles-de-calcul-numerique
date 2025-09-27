@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B0_M1_001_Rappels des règles de calcul numérique</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* Bleu nuit */
+            color: #F3EFEA; /* Crème */
+        }
+        .infographic-card {
+            background-color: #1E293B; /* Bleu foncé */
+            border: 1px solid #334155;
+            border-radius: 1.5rem;
+            transition: all 0.3s ease-in-out;
+        }
+        .infographic-header {
+            cursor: pointer;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 1.5rem;
+        }
+        .infographic-header:hover {
+            background-color: #334155;
+        }
+        .infographic-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            padding: 0 1.5rem;
+        }
+        .infographic-content.open {
+           padding-bottom: 1.5rem;
+        }
+        .icon {
+            transition: transform 0.3s ease-in-out;
+        }
+        .icon.open {
+            transform: rotate(180deg);
+        }
+        .rule-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .rule-box {
+            background-color: #0F172A;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-top: 1rem;
+            border-left: 4px solid;
+        }
+        .border-orange { border-color: #F97316; }
+        .text-orange { color: #F97316; }
+        .border-yellow { border-color: #FBBF24; }
+        .text-yellow { color: #FBBF24; }
+        .border-blue { border-color: #3B82F6; }
+        .text-blue { color: #3B82F6; }
+        .border-red { border-color: #EF4444; }
+        .text-red { color: #EF4444; }
+        .formula {
+            font-family: monospace;
+            background-color: #334155;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.9em;
+            color: #E2E8F0;
+        }
+        .interactive-tab {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            background-color: #334155;
+            color: #cbd5e1;
+        }
+        .interactive-tab:hover {
+            background-color: #475569;
+        }
+        .interactive-tab.active {
+            color: white;
+        }
+        .tab-panel {
+            display: none;
+            margin-top: 1.5rem;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        .quiz-question {
+            background-color: #0F172A;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .quiz-options label {
+            display: block;
+            background-color: #1E293B;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .quiz-options label:hover {
+            border-color: #475569;
+        }
+        .quiz-feedback {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        .feedback-correct { color: #22c55e; }
+        .feedback-incorrect { color: #ef4444; }
+        .action-button {
+            background-color: #F97316;
+            color: white;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .action-button:hover {
+            background-color: #fb923c;
+        }
+        .sim-input {
+             width: 100%;
+             background-color: #334155;
+             border: 1px solid #475569;
+             border-radius: 0.5rem;
+             padding: 0.5rem;
+             text-align: center;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-white">Rappels des Règles de Calcul Numérique</h1>
+            <p class="text-lg text-slate-400 mt-2">Une infographie interactive pour maîtriser les bases</p>
+        </header>
+
+        <div class="space-y-6">
+
+             <!-- Section 0: Introduction -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">💡</div>
+                        <h2 class="text-xl font-semibold text-slate-300">Synthèse et Objectifs</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                    <p class="text-slate-300 pt-4">Cette infographie est un compagnon interactif de votre document <span class="font-semibold">"B0_M1_001_Rappels des règles de calcul numérique"</span>. L'objectif n'est pas de reproduire le cours, mais de vous offrir un outil pour <span class="text-yellow-400 font-semibold">visualiser</span>, <span class="text-blue-400 font-semibold">pratiquer</span> et <span class="text-red-400 font-semibold">valider</span> votre compréhension des concepts clés.</p>
+                    <p class="text-slate-300 mt-2">Chaque section propose des simulateurs et des exercices pour transformer la théorie en pratique et renforcer vos acquis de manière ludique.</p>
+                </div>
+            </div>
+
+            <!-- Section 1: Priorités de calcul -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">🔢</div>
+                        <h2 class="text-xl font-semibold text-orange-400">Priorités dans les Calculs</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                    <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: #F97316;" onclick="showPanel(event, 'prio-rules')">Règles</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'prio-simulator')">Simulateur</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'prio-quiz')">Quiz</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'prio-exo')">Exercice</button>
+                    </div>
+
+                    <div id="prio-rules" class="tab-panel active">
+                        <p class="text-slate-300">Dans une suite d'opérations, l'ordre est crucial. Voici la hiérarchie à respecter pour un résultat correct.</p>
+                        <div class="rule-box border-orange">
+                            <h3 class="rule-title text-orange-300">L'Ordre des Opérations (PEMDAS)</h3>
+                            <ol class="list-decimal list-inside space-y-2 text-slate-300">
+                                <li><span class="font-semibold">Parenthèses</span></li>
+                                <li><span class="font-semibold">Puissances (Exposants)</span></li>
+                                <li><span class="font-semibold">Multiplications et Divisions</span> (de gauche à droite)</li>
+                                <li><span class="font-semibold">Additions et Soustractions</span> (de gauche à droite)</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div id="prio-simulator" class="tab-panel">
+                        <h3 class="text-lg font-semibold text-slate-200">Testez un calcul</h3>
+                        <div class="rule-box border-orange">
+                             <input type="text" id="calc-input" class="w-full bg-slate-800 border border-slate-600 rounded-lg p-2 text-white focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Ex: 5 * (4 - 2)">
+                             <button class="action-button mt-4" onclick="evaluateCalc()">Calculer</button>
+                             <p class="mt-4 text-lg font-bold">Résultat : <span id="calc-result" class="text-orange-400"></span></p>
+                        </div>
+                    </div>
+
+                    <div id="prio-quiz" class="tab-panel">
+                        <div class="quiz-question">
+                            <p>1. Quel est le résultat de <span class="formula">10 + 5 * 2</span> ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-prio" value="30"> 30</label>
+                                <label><input type="radio" name="q1-prio" value="20"> 20</label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>2. Quel est le résultat de <span class="formula">(10 + 5) * 2</span> ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-prio" value="30"> 30</label>
+                                <label><input type="radio" name="q2-prio" value="20"> 20</label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>3. Quel est le résultat de <span class="formula">20 / 10 * 2</span> ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q3-prio" value="1"> 1</label>
+                                <label><input type="radio" name="q3-prio" value="4"> 4</label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                        </div>
+                        <div class="quiz-question">
+                            <p>4. Quel est le résultat de <span class="formula">8 - 3 * 2</span> ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q4-prio" value="10"> 10</label>
+                                <label><input type="radio" name="q4-prio" value="2"> 2</label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>5. Quel est le résultat de <span class="formula">5 + (3 * (2 + 1))</span> ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q5-prio" value="14"> 14</label>
+                                <label><input type="radio" name="q5-prio" value="24"> 24</label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button" onclick="checkQuiz(this, [{'name': 'q1-prio', 'answer': '20'},{'name': 'q2-prio', 'answer': '30'},{'name': 'q3-prio', 'answer': '4'},{'name': 'q4-prio', 'answer': '2'},{'name': 'q5-prio', 'answer': '14'}])">Vérifier mes réponses</button>
+                    </div>
+
+                    <div id="prio-exo" class="tab-panel">
+                       <div class="rule-box border-orange">
+                           <p>Calculez : <span class="formula">(8 + 2) * 3 - 4² / 2</span></p>
+                           <button class="action-button mt-4" onclick="this.nextElementSibling.style.display = 'block'; this.style.display='none'">Voir la solution</button>
+                           <p style="display:none;" class="mt-4">Solution: <span class="formula">10 * 3 - 16 / 2 = 30 - 8 = 22</span></p>
+                       </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Section 2: Fractions -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                         <div class="text-3xl">➗</div>
+                        <h2 class="text-xl font-semibold text-yellow-400">Les Fractions</h2>
+                    </div>
+                     <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                    <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: #FBBF24;" onclick="showPanel(event, 'frac-rules')">Règles</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'frac-simulator')">Simulateur</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'frac-quiz')">Quiz</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'frac-exo')">Exercice</button>
+                    </div>
+                    
+                    <div id="frac-rules" class="tab-panel active">
+                         <p class="text-slate-300">Manipuler les fractions est simple une fois que l'on connaît les bonnes règles pour chaque opération.</p>
+                         <div class="grid md:grid-cols-2 gap-4 mt-4">
+                            <div class="rule-box border-yellow">
+                                <h3 class="rule-title text-yellow-300">Addition / Soustraction</h3>
+                                <p class="mt-2"><span class="formula">a/b + c/d = (ad + cb) / bd</span></p>
+                            </div>
+                            <div class="rule-box border-yellow">
+                                <h3 class="rule-title text-yellow-300">Multiplication</h3>
+                                 <p class="mt-2"><span class="formula">a/b × c/d = ac / bd</span></p>
+                            </div>
+                            <div class="rule-box border-yellow">
+                                <h3 class="rule-title text-yellow-300">Division</h3>
+                                 <p class="mt-2"><span class="formula">(a/b) ÷ (c/d) = a/b × d/c</span></p>
+                            </div>
+                         </div>
+                    </div>
+                    <div id="frac-simulator" class="tab-panel">
+                        <h3 class="text-lg font-semibold text-slate-200">Calculateur de fractions</h3>
+                        <div class="rule-box border-yellow flex items-center justify-around space-x-2">
+                           <div class="text-center">
+                               <input type="number" id="num1" class="sim-input" value="1">
+                               <hr class="my-1 border-slate-500">
+                               <input type="number" id="den1" class="sim-input" value="2">
+                           </div>
+                           <select id="frac-op" class="bg-slate-800 rounded-lg p-2 text-xl font-bold">
+                               <option value="+">+</option>
+                               <option value="-">-</option>
+                               <option value="*">×</option>
+                               <option value="/">÷</option>
+                           </select>
+                           <div class="text-center">
+                               <input type="number" id="num2" class="sim-input" value="1">
+                               <hr class="my-1 border-slate-500">
+                               <input type="number" id="den2" class="sim-input" value="3">
+                           </div>
+                           <p class="text-2xl font-bold">=</p>
+                           <div id="frac-result" class="text-2xl font-bold text-yellow-400">?</div>
+                        </div>
+                        <button class="action-button mt-4" onclick="calculateFraction()">Calculer</button>
+                    </div>
+                    <div id="frac-quiz" class="tab-panel">
+                        <div class="quiz-question">
+                            <p>1. Quel est le résultat de <span class="formula">2/3 + 1/6</span> ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-frac" value="3/9"> 3/9</label>
+                                <label><input type="radio" name="q1-frac" value="5/6"> 5/6</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <div class="quiz-question">
+                            <p>2. Quel est le résultat de <span class="formula">3/4 * 2/3</span> après simplification ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-frac" value="1/2"> 1/2</label>
+                                <label><input type="radio" name="q2-frac" value="6/12"> 6/12</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <div class="quiz-question">
+                            <p>3. Quel est le résultat de <span class="formula">1/2 / 1/4</span> ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q3-frac" value="1/8"> 1/8</label>
+                                <label><input type="radio" name="q3-frac" value="2"> 2</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <div class="quiz-question">
+                            <p>4. Quel est le résultat de <span class="formula">7/5 - 1/5</span> ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q4-frac" value="6/5"> 6/5</label>
+                                <label><input type="radio" name="q4-frac" value="6/0"> 6/0</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <div class="quiz-question">
+                            <p>5. Quel est le résultat de <span class="formula">1 - 3/4</span> ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q5-frac" value="-2/4"> -2/4</label>
+                                <label><input type="radio" name="q5-frac" value="1/4"> 1/4</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button" onclick="checkQuiz(this, [{'name': 'q1-frac', 'answer': '5/6'},{'name': 'q2-frac', 'answer': '1/2'},{'name': 'q3-frac', 'answer': '2'},{'name': 'q4-frac', 'answer': '6/5'},{'name': 'q5-frac', 'answer': '1/4'}])">Vérifier mes réponses</button>
+                    </div>
+                    <div id="frac-exo" class="tab-panel">
+                       <div class="rule-box border-yellow">
+                           <p>Calculez : <span class="formula">(5/2) * (3/10)</span></p>
+                           <button class="action-button mt-4" onclick="this.nextElementSibling.style.display = 'block'; this.style.display='none'">Voir la solution</button>
+                           <p style="display:none;" class="mt-4">Solution: <span class="formula">15/20</span>, qui se simplifie en <span class="formula">3/4</span></p>
+                       </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Puissances -->
+            <div class="infographic-card">
+                 <div class="infographic-header" onclick="toggleSection(this)">
+                     <div class="flex items-center space-x-4">
+                        <div class="text-3xl">⚡️</div>
+                        <h2 class="text-xl font-semibold text-blue-400">Les Puissances</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                    <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: #3B82F6;" onclick="showPanel(event, 'puiss-rules')">Règles</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'puiss-simulator')">Simulateur</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'puiss-quiz')">Quiz</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'puiss-exo')">Exercice</button>
+                    </div>
+
+                    <div id="puiss-rules" class="tab-panel active">
+                         <p class="text-slate-300">Les puissances simplifient l'écriture de multiplications répétées. Leurs règles de calcul sont systématiques.</p>
+                         <div class="grid md:grid-cols-2 gap-4 mt-4">
+                            <div class="rule-box border-blue">
+                                <h3 class="rule-title text-blue-300">Produit</h3>
+                                <p class="mt-2"><span class="formula">aⁿ × aᵐ = aⁿ⁺ᵐ</span></p>
+                            </div>
+                            <div class="rule-box border-blue">
+                                <h3 class="rule-title text-blue-300">Quotient</h3>
+                                 <p class="mt-2"><span class="formula">aⁿ / aᵐ = aⁿ⁻ᵐ</span></p>
+                            </div>
+                            <div class="rule-box border-blue">
+                                <h3 class="rule-title text-blue-300">Puissance d'une puissance</h3>
+                                 <p class="mt-2"><span class="formula">(aⁿ)ᵐ = aⁿˣᵐ</span></p>
+                            </div>
+                         </div>
+                    </div>
+                     <div id="puiss-simulator" class="tab-panel">
+                        <h3 class="text-lg font-semibold text-slate-200">Calculateur de puissances</h3>
+                        <div class="rule-box border-blue">
+                            <div class="flex items-end space-x-2">
+                                <p class="text-2xl">(</p>
+                                <div><label>Base <span class="formula">a</span></label><input type="number" id="p-base" class="sim-input" value="2"></div>
+                                <div><label>Exp. <span class="formula">n</span></label><input type="number" id="p-exp1" class="sim-input" value="3"></div>
+                                <p class="text-2xl">)</p>
+                                <div><label>Exp. <span class="formula">m</span></label><input type="number" id="p-exp2" class="sim-input" value="4"></div>
+                            </div>
+                             <div class="mt-4 space-x-2">
+                                <button class="action-button" onclick="calculatePowerRule('prod')">aⁿ × aᵐ</button>
+                                <button class="action-button" onclick="calculatePowerRule('quot')">aⁿ / aᵐ</button>
+                                <button class="action-button" onclick="calculatePowerRule('pow')">(aⁿ)ᵐ</button>
+                             </div>
+                             <p class="mt-4 text-lg font-bold">Résultat : <span id="power-result" class="text-blue-400"></span></p>
+                        </div>
+                    </div>
+                    <div id="puiss-quiz" class="tab-panel">
+                        <div class="quiz-question">
+                            <p>1. Que vaut <span class="formula">(x³)²</span> ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-puiss" value="x^5"> x⁵</label>
+                                <label><input type="radio" name="q1-puiss" value="x^6"> x⁶</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>2. Que vaut <span class="formula">5⁰</span> ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-puiss" value="1"> 1</label>
+                                <label><input type="radio" name="q2-puiss" value="0"> 0</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>3. Que vaut <span class="formula">2⁻³</span> ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q3-puiss" value="-8"> -8</label>
+                                <label><input type="radio" name="q3-puiss" value="1/8"> 1/8</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>4. Que vaut <span class="formula">y⁷ / y⁴</span> ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q4-puiss" value="y³"> y³</label>
+                                <label><input type="radio" name="q4-puiss" value="y¹¹"> y¹¹</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>5. Que vaut <span class="formula">(3b)³</span> ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q5-puiss" value="9b³"> 9b³</label>
+                                <label><input type="radio" name="q5-puiss" value="27b³"> 27b³</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button" onclick="checkQuiz(this, [{'name': 'q1-puiss', 'answer': 'x^6'},{'name': 'q2-puiss', 'answer': '1'},{'name': 'q3-puiss', 'answer': '1/8'},{'name': 'q4-puiss', 'answer': 'y³'},{'name': 'q5-puiss', 'answer': '27b³'}])">Vérifier mes réponses</button>
+                    </div>
+                    <div id="puiss-exo" class="tab-panel">
+                        <div class="rule-box border-blue">
+                           <p>Simplifiez : <span class="formula">(2a²)³</span></p>
+                           <button class="action-button mt-4" onclick="this.nextElementSibling.style.display = 'block'; this.style.display='none'">Voir la solution</button>
+                           <p style="display:none;" class="mt-4">Solution: <span class="formula">2³ * (a²)³ = 8a⁶</span></p>
+                       </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 4: Développement et Factorisation -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">🧠</div>
+                        <h2 class="text-xl font-semibold text-red-400">Développement & Factorisation</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                    <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: #EF4444;" onclick="showPanel(event, 'dev-rules')">Règles</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'dev-demonstrateur')">Démonstrateur</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'dev-quiz')">Quiz</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'dev-exo')">Exercice</button>
+                    </div>
+
+                    <div id="dev-rules" class="tab-panel active">
+                         <p class="text-slate-300">Deux opérations inverses mais fondamentales en calcul littéral, régies par les identités remarquables.</p>
+                         <div class="rule-box border-red">
+                            <h3 class="rule-title text-red-300">Les 3 Identités Remarquables</h3>
+                            <ul class="space-y-3 text-slate-300 mt-2">
+                                <li><span class="font-semibold">Carré d'une somme :</span> <span class="formula">(a + b)² = a² + 2ab + b²</span></li>
+                                <li><span class="font-semibold">Carré d'une différence :</span> <span class="formula">(a - b)² = a² - 2ab + b²</span></li>
+                                <li><span class="font-semibold">Différence de deux carrés :</span> <span class="formula">(a + b)(a - b) = a² - b²</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div id="dev-demonstrateur" class="tab-panel">
+                        <h3 class="text-lg font-semibold text-slate-200">Démonstrateur d'Identités</h3>
+                        <div class="rule-box border-red">
+                            <div class="flex items-center space-x-4">
+                                <div><label>Valeur de <span class="formula">a</span></label><input type="number" id="id-a" class="sim-input" value="3"></div>
+                                <div><label>Valeur de <span class="formula">b</span></label><input type="number" id="id-b" class="sim-input" value="5"></div>
+                            </div>
+                             <select id="id-op" class="w-full bg-slate-800 rounded-lg p-2 mt-4">
+                               <option value="sum_sq">(a + b)²</option>
+                               <option value="diff_sq">(a - b)²</option>
+                               <option value="sum_diff">(a + b)(a - b)</option>
+                           </select>
+                           <button class="action-button mt-4" onclick="demonstrateIdentity()">Démontrer</button>
+                           <p class="mt-4 text-lg font-bold">Résultat : <span id="identity-result" class="text-red-400"></span></p>
+                        </div>
+                    </div>
+                    <div id="dev-quiz" class="tab-panel">
+                        <div class="quiz-question">
+                            <p>1. Quelle est la forme factorisée de <span class="formula">x² - 25</span> ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-dev" value="a"> (x - 5)²</label>
+                                <label><input type="radio" name="q1-dev" value="b"> (x - 5)(x + 5)</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>2. Quelle est la forme développée de <span class="formula">(x + 4)²</span> ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-dev" value="a"> x² + 8x + 16</label>
+                                <label><input type="radio" name="q2-dev" value="b"> x² + 16</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>3. Quelle est la forme développée de <span class="formula">3(x - 2)</span> ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q3-dev" value="a"> 3x - 2</label>
+                                <label><input type="radio" name="q3-dev" value="b"> 3x - 6</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>4. Quelle est la forme développée de <span class="formula">(y - 1)(y + 1)</span> ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q4-dev" value="a"> y² - 1</label>
+                                <label><input type="radio" name="q4-dev" value="b"> y² - 2y - 1</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>5. Quel est le facteur commun dans <span class="formula">5x + 10xy</span> ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q5-dev" value="a"> 5x</label>
+                                <label><input type="radio" name="q5-dev" value="b"> 5</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button" onclick="checkQuiz(this, [{'name': 'q1-dev', 'answer': 'b'},{'name': 'q2-dev', 'answer': 'a'},{'name': 'q3-dev', 'answer': 'b'},{'name': 'q4-dev', 'answer': 'a'},{'name': 'q5-dev', 'answer': 'a'}])">Vérifier mes réponses</button>
+                    </div>
+                    <div id="dev-exo" class="tab-panel">
+                        <div class="rule-box border-red">
+                           <p>Développez : <span class="formula">(3x + 2)²</span></p>
+                           <button class="action-button mt-4" onclick="this.nextElementSibling.style.display = 'block'; this.style.display='none'">Voir la solution</button>
+                           <p style="display:none;" class="mt-4">Solution: <span class="formula">(3x)² + 2(3x)(2) + 2² = 9x² + 12x + 4</span></p>
+                       </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="text-center mt-16">
+            <p class="text-slate-400">Mathilde Martine PAISLEY - 🔥Énervyx🔥</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleSection(headerElement) {
+            const content = headerElement.nextElementSibling;
+            const icon = headerElement.querySelector('.icon');
+            
+            const isOpen = content.style.maxHeight;
+
+            // Close all sections
+            document.querySelectorAll('.infographic-content').forEach(item => {
+                item.style.maxHeight = null;
+                item.classList.remove('open');
+                item.previousElementSibling.querySelector('.icon').classList.remove('open');
+            });
+
+            // If the clicked one was not open, open it
+            if (!isOpen) {
+                content.style.maxHeight = content.scrollHeight + "px";
+                content.classList.add('open');
+                icon.classList.add('open');
+            }
+        }
+
+        function showPanel(event, panelId) {
+            const button = event.currentTarget;
+            const cardContent = button.closest('.infographic-content');
+
+            cardContent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            cardContent.querySelectorAll('.interactive-tab').forEach(b => {
+                b.classList.remove('active');
+                b.style.backgroundColor = '#334155';
+            });
+            
+            document.getElementById(panelId).classList.add('active');
+            button.classList.add('active');
+            const activeColor = {
+                'prio': '#F97316', 'frac': '#FBBF24', 'puiss': '#3B82F6', 'dev': '#EF4444'
+            }[panelId.split('-')[0]];
+            button.style.backgroundColor = activeColor;
+            
+            const content = button.closest('.infographic-content');
+            if(content.style.maxHeight) {
+                 content.style.maxHeight = content.scrollHeight + "px";
+            }
+        }
+        
+        function evaluateCalc() {
+            const input = document.getElementById('calc-input').value;
+            const resultSpan = document.getElementById('calc-result');
+            try {
+                const sanitizedInput = input.replace(/[^-()\d/*+.^]/g, '').replace(/\^/g, '**');
+                resultSpan.textContent = eval(sanitizedInput);
+            } catch (e) {
+                resultSpan.textContent = 'Erreur';
+            }
+        }
+
+        function gcd(a, b) {
+            return b === 0 ? a : gcd(b, a % b);
+        }
+
+        function calculateFraction() {
+            const n1 = parseInt(document.getElementById('num1').value);
+            const d1 = parseInt(document.getElementById('den1').value);
+            const n2 = parseInt(document.getElementById('num2').value);
+            const d2 = parseInt(document.getElementById('den2').value);
+            const op = document.getElementById('frac-op').value;
+            let resN, resD;
+
+            if (d1 === 0 || d2 === 0) {
+                document.getElementById('frac-result').innerHTML = "Erreur"; return;
+            }
+
+            switch(op) {
+                case '+': resN = n1 * d2 + n2 * d1; resD = d1 * d2; break;
+                case '-': resN = n1 * d2 - n2 * d1; resD = d1 * d2; break;
+                case '*': resN = n1 * n2; resD = d1 * d2; break;
+                case '/': resN = n1 * d2; resD = d1 * n2; break;
+            }
+
+            if (resD === 0) {
+                document.getElementById('frac-result').innerHTML = "Erreur"; return;
+            }
+            
+            const commonDivisor = gcd(Math.abs(resN), Math.abs(resD));
+            resN /= commonDivisor;
+            resD /= commonDivisor;
+
+            if (resD < 0) { // Keep denominator positive
+                resD = -resD;
+                resN = -resN;
+            }
+            
+            document.getElementById('frac-result').innerHTML = `${resN}<hr class="my-1 border-slate-500">${resD}`;
+        }
+
+        function calculatePowerRule(rule) {
+             const a = parseFloat(document.getElementById('p-base').value);
+             const n = parseFloat(document.getElementById('p-exp1').value);
+             const m = parseFloat(document.getElementById('p-exp2').value);
+             let result, formula;
+
+             switch(rule) {
+                case 'prod': formula = `${a}<sup>${n}</sup> × ${a}<sup>${m}</sup> = ${a}<sup>${n+m}</sup>`; result = Math.pow(a, n + m); break;
+                case 'quot': formula = `${a}<sup>${n}</sup> / ${a}<sup>${m}</sup> = ${a}<sup>${n-m}</sup>`; result = Math.pow(a, n - m); break;
+                case 'pow': formula = `(${a}<sup>${n}</sup>)<sup>${m}</sup> = ${a}<sup>${n*m}</sup>`; result = Math.pow(a, n * m); break;
+             }
+             document.getElementById('power-result').innerHTML = `${formula} = ${result}`;
+        }
+        
+        function demonstrateIdentity() {
+            const a = parseFloat(document.getElementById('id-a').value);
+            const b = parseFloat(document.getElementById('id-b').value);
+            const op = document.getElementById('id-op').value;
+            let formula = '', result = 0;
+
+            switch(op) {
+                case 'sum_sq': 
+                    formula = `(${a} + ${b})² = ${a}² + 2×${a}×${b} + ${b}² = ${a*a} + ${2*a*b} + ${b*b}`;
+                    result = Math.pow(a + b, 2);
+                    break;
+                case 'diff_sq':
+                    formula = `(${a} - ${b})² = ${a}² - 2×${a}×${b} + ${b}² = ${a*a} - ${2*a*b} + ${b*b}`;
+                    result = Math.pow(a - b, 2);
+                    break;
+                case 'sum_diff':
+                    formula = `(${a} + ${b})(${a} - ${b}) = ${a}² - ${b}² = ${a*a} - ${b*b}`;
+                    result = a*a - b*b;
+                    break;
+            }
+            document.getElementById('identity-result').innerHTML = `${formula} = <strong>${result}</strong>`;
+        }
+
+        function checkQuiz(button, questions) {
+            questions.forEach(q => {
+                const radios = document.getElementsByName(q.name);
+                const feedbackDiv = radios[0].closest('.quiz-question').querySelector('.quiz-feedback');
+                let selectedValue = null;
+                for (const radio of radios) {
+                    if (radio.checked) { selectedValue = radio.value; break; }
+                }
+
+                if (selectedValue === q.answer) {
+                    feedbackDiv.textContent = 'Correct ! ✨';
+                    feedbackDiv.className = 'quiz-feedback feedback-correct';
+                } else {
+                    feedbackDiv.textContent = 'Incorrect. Essayez encore !';
+                    feedbackDiv.className = 'quiz-feedback feedback-incorrect';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
+
